@@ -1,0 +1,16 @@
+{
+  "name": "yamlgen-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Render YAML templates from environment variables.",
+  "author": "Joao Ferreira",
+  "license": "MIT",
+  "bin": {
+    "yamlgen": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  }
+}
