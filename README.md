@@ -49,6 +49,14 @@ rewrites the line in place, so comments and indentation survive untouched.
 | `--check` | print a placeholder report and skip rendering |
 | `--out FILE` | write the rendered document instead of stdout |
 
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | rendered, or check report produced |
+| 1 | `--strict` and at least one variable missing |
+| 2 | usage error or unreadable template |
+
 ## Project layout
 
 ```
