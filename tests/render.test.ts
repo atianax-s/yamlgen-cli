@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -83,4 +83,17 @@ test("check mode reports without rendering", () => {
   const outcome = run([file, "--check"], { RPC_HOST: "rpc.internal" });
   assert.equal(outcome.code, 0);
   assert.match(outcome.stdout, /missing=none/);
+});
+
+test("raw mode skips quoting", () => {
+  const result = resolveTemplate("port: ${RPC_PORT}\n", { RPC_PORT: "8545" }, { ...BASE, quote: false });
+  assert.equal(result.text, "port: 8545\n");
+});
+
+test("writes rendered output to a file", () => {
+  const file = fixture("host: ${RPC_HOST}\n");
+  const out = join(mkdtempSync(join(tmpdir(), "yamlgen-out-")), "rendered.yml");
+  const outcome = run([file, "--out", out], { RPC_HOST: "rpc.internal" });
+  assert.equal(outcome.code, 0);
+  assert.equal(readFileSync(out, "utf8"), "host: rpc.internal\n");
 });
